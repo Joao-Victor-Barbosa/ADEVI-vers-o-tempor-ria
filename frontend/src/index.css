@@ -1,0 +1,378 @@
+:root {
+  --navy: #070b19;
+  --gold: #d4a359;
+  --gold-deep: #b8893f;
+  --steel: #1e2d4a;
+  --esg: #1f7a4d;
+  --paper: #f8f9fa;
+  --ink: #172033;
+  --muted: #5c677a;
+  --line: #e3e7ef;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Segoe UI", "Helvetica Neue", sans-serif;
+}
+
+button,
+input,
+select,
+textarea {
+  font: inherit;
+}
+
+img {
+  max-width: 100%;
+}
+
+.adevi-nav {
+  background: var(--navy);
+  color: #f4f1ea;
+  border-bottom: 3px solid var(--gold);
+}
+
+.nav-linha {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.85rem 1.25rem;
+  padding: 0.7rem 0;
+}
+
+.marca {
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+}
+
+.marca img {
+  height: 58px;
+  width: auto;
+  display: block;
+}
+
+.nav-links,
+.nav-sessao {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.nav-links button,
+.link-fantasma {
+  background: transparent;
+  border: 0;
+  color: #efe6d4;
+  padding: 0.35rem 0.55rem;
+  cursor: pointer;
+}
+
+.nav-links button.ativo,
+.nav-links button:hover,
+.link-fantasma:hover {
+  color: var(--gold);
+}
+
+.alternador {
+  display: inline-flex;
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.alternador button {
+  background: transparent;
+  color: var(--gold);
+  border: 0;
+  padding: 0.45rem 0.95rem;
+  cursor: pointer;
+}
+
+.alternador button.ativo {
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 700;
+}
+
+.nav-sessao {
+  margin-left: auto;
+  color: #d9deea;
+  font-size: 0.92rem;
+}
+
+.btn-gold {
+  background: var(--gold);
+  color: var(--navy);
+  border: 1px solid var(--gold);
+  font-weight: 700;
+}
+
+.btn-gold:hover,
+.btn-gold:focus {
+  background: #e0b56d;
+  color: var(--navy);
+  border-color: #e0b56d;
+}
+
+.btn-outline-gold {
+  color: var(--gold);
+  border: 1px solid var(--gold);
+  background: transparent;
+}
+
+.btn-outline-gold:hover,
+.btn-outline-gold:focus {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.btn-esg {
+  background: var(--esg);
+  color: white;
+  border: 0;
+}
+
+.impacto-resumo {
+  background:
+    radial-gradient(circle at top left, rgba(212, 163, 89, 0.18), transparent 28%),
+    var(--steel);
+  color: #f7f4ee;
+  padding: 2.4rem 0 2rem;
+}
+
+.impacto-completa {
+  padding: 2.2rem 0 3rem;
+}
+
+.emblema {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 12px;
+}
+
+.kicker {
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-bottom: 0.35rem;
+}
+
+.impacto-resumo h1,
+.impacto-completa h1,
+.bloco-titulo {
+  font-family: Georgia, "Palatino Linotype", serif;
+  letter-spacing: -0.02em;
+}
+
+.ods-grade {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+}
+
+.ods-pill,
+.ods-card {
+  border: 1px solid rgba(212, 163, 89, 0.55);
+  border-radius: 14px;
+  padding: 0.85rem 0.9rem;
+  background: rgba(7, 11, 25, 0.28);
+}
+
+.ods-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--gold);
+  color: var(--ink);
+  height: 100%;
+}
+
+.ods-numero {
+  display: inline-block;
+  min-width: 2.4rem;
+  text-align: center;
+  background: var(--gold);
+  color: var(--navy);
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.1rem 0.45rem;
+  margin-bottom: 0.4rem;
+}
+
+.painel,
+.card-oportunidade,
+.usuario-card,
+.ad-banner,
+.assedio-card {
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+}
+
+.painel,
+.usuario-card {
+  padding: 1.15rem 1.2rem;
+  box-shadow: 0 10px 30px rgba(7, 11, 25, 0.04);
+}
+
+.card-oportunidade {
+  border-left: 4px solid var(--gold);
+  padding: 1rem 1.05rem 0.95rem;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  gap: 0.45rem;
+}
+
+.card-oportunidade.recomendada {
+  border-left-color: var(--esg);
+  box-shadow: 0 0 0 1px rgba(31, 122, 77, 0.18);
+}
+
+.badge-esg {
+  background: var(--esg);
+  color: white;
+}
+
+.badge-gold {
+  background: var(--gold);
+  color: var(--navy);
+}
+
+.badge-steel {
+  background: var(--steel);
+  color: white;
+}
+
+.aptidao {
+  height: 1.15rem;
+  background: #eef1f6;
+  border-radius: 999px;
+}
+
+.aptidao .progress-bar {
+  background: linear-gradient(90deg, var(--steel), var(--gold));
+  color: white;
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.ad-banner {
+  display: grid;
+  grid-template-columns: 92px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.9rem 1rem;
+  background:
+    linear-gradient(90deg, rgba(212, 163, 89, 0.16), transparent 40%),
+    white;
+  border: 1px dashed var(--gold-deep);
+}
+
+.ad-selo {
+  width: 92px;
+  height: 64px;
+  object-fit: cover;
+  border-radius: 10px;
+}
+
+.assedio-card {
+  display: grid;
+  grid-template-columns: 72px 1fr auto;
+  gap: 1rem;
+  align-items: center;
+  padding: 1rem 1.1rem;
+  background: var(--navy);
+  color: #f6f3ec;
+  border: 0;
+}
+
+.assedio-card p {
+  color: #d5dbe8;
+  margin-bottom: 0;
+}
+
+.demo-box {
+  background: #f4efe4;
+  border-radius: 12px;
+  padding: 0.75rem 0.85rem;
+  border: 1px solid #eadcbf;
+}
+
+.modal-adevi {
+  position: fixed;
+  inset: 0;
+  background: rgba(7, 11, 25, 0.62);
+  z-index: 1050;
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: 4vh 1rem 2rem;
+  overflow: auto;
+}
+
+.modal-adevi .modal-dialog {
+  width: min(760px, 100%);
+  margin: 0;
+}
+
+.adevi-footer {
+  background: var(--navy);
+  color: #e7e1d6;
+  padding: 1.6rem 0 1.3rem;
+  margin-top: auto;
+}
+
+.adevi-footer img {
+  height: 46px;
+}
+
+.adevi-footer a,
+.adevi-footer button {
+  color: var(--gold);
+  background: transparent;
+  border: 0;
+  padding: 0;
+  cursor: pointer;
+  text-decoration: none;
+}
+
+.tabela-usuarios {
+  font-size: 0.92rem;
+}
+
+.habilidades {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+}
+
+.habilidades span {
+  background: #eef2f8;
+  color: var(--steel);
+  border-radius: 999px;
+  padding: 0.12rem 0.55rem;
+  font-size: 0.8rem;
+}
+
+@media (max-width: 991px) {
+  .ods-grade,
+  .ad-banner,
+  .assedio-card {
+    grid-template-columns: 1fr;
+  }
+
+  .nav-sessao {
+    margin-left: 0;
+  }
+}
