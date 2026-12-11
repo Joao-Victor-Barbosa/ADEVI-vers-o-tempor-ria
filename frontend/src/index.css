@@ -54,9 +54,8 @@ img {
 }
 
 .marca img {
-  height: 78px;
-  width: 300px;
-  object-fit: fill;
+  height: 88px;
+  width: auto;
   display: block;
 }
 
@@ -423,9 +422,8 @@ img {
 }
 
 .adevi-footer img {
-  height: 60px;
-  width: 230px;
-  object-fit: fill;
+  height: 64px;
+  width: auto;
 }
 
 .adevi-footer a,
@@ -479,7 +477,7 @@ img {
   }
 
   .marca img {
-    width: min(260px, 78vw);
-    height: 68px;
+    height: 72px;
+    width: auto;
   }
 }

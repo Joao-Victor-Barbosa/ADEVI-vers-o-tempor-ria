@@ -186,12 +186,11 @@ export default function App() {
 
       <main>
         {pagina === "sobre" ? (
-          <>
-            <SecaoImpactoODS variante="completa" />
-            <div className="container pb-4">
-              <SecaoAssedioMPT />
-            </div>
-          </>
+          <SecaoImpactoODS variante="completa" />
+        ) : pagina === "assedio" ? (
+          <div className="container py-4">
+            <SecaoAssedioMPT />
+          </div>
         ) : (
           <>
             <section className="hero-home">

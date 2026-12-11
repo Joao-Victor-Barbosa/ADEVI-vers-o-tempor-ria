@@ -12,6 +12,9 @@ export default function Navbar({ pagina, onNavigate, visao, onVisao, usuario, on
           <button type="button" className={pagina === "sobre" ? "ativo" : ""} onClick={() => onNavigate("sobre")}>
             Sobre / Impacto
           </button>
+          <button type="button" className={pagina === "assedio" ? "ativo" : ""} onClick={() => onNavigate("assedio")}>
+            Assédio
+          </button>
         </nav>
         <div className="alternador" role="group" aria-label="Alternar entre empregos e cursos">
           <button type="button" className={visao === "empregos" ? "ativo" : ""} onClick={() => onVisao("empregos")}>
