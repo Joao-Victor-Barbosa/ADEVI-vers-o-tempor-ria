@@ -54,8 +54,9 @@ img {
 }
 
 .marca img {
-  height: 92px;
-  width: auto;
+  height: 78px;
+  width: 300px;
+  object-fit: fill;
   display: block;
 }
 
@@ -302,6 +303,40 @@ img {
   margin-bottom: 0;
 }
 
+.grade-assedio {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 0.85rem;
+}
+
+.tipo-assedio {
+  background: #f4f6fa;
+  border: 1px solid var(--line);
+  border-left: 4px solid var(--gold);
+  border-radius: 14px;
+  padding: 0.9rem 1rem;
+}
+
+.tipo-assedio-selo {
+  display: inline-block;
+  margin-bottom: 0.45rem;
+  padding: 0.15rem 0.55rem;
+  border-radius: 999px;
+  background: rgba(212, 163, 89, 0.22);
+  color: var(--steel);
+  font-size: 0.75rem;
+  font-weight: 700;
+}
+
+.tipo-assedio h4 {
+  margin-bottom: 0.4rem;
+}
+
+.tipo-assedio p {
+  color: var(--muted);
+  font-size: 0.92rem;
+}
+
 .demo-box {
   background: #f4efe4;
   border-radius: 12px;
@@ -388,7 +423,9 @@ img {
 }
 
 .adevi-footer img {
-  height: 72px;
+  height: 60px;
+  width: 230px;
+  object-fit: fill;
 }
 
 .adevi-footer a,
@@ -439,5 +476,10 @@ img {
 
   .nav-sessao {
     margin-left: 0;
+  }
+
+  .marca img {
+    width: min(260px, 78vw);
+    height: 68px;
   }
 }

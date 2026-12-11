@@ -96,27 +96,31 @@ public class DataSeeder implements CommandLineRunner {
                 true, "Sistema B", "https://www.sistemab.org/");
 
         curso(marina, "Excel para Ciência de Dados – Básico", "FGV",
-                "Planilhas, fórmulas, gráficos e tabelas dinâmicas para quem volta ao mercado ou muda de área.",
+                "Planilhas, fórmulas, gráficos e tabelas dinâmicas. Página direta do curso gratuito FGV.",
                 "Excel, Organização",
-                "https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/excel-para-ciencia-de-dados-basico", 15);
+                "https://cursosgratuitos.fgv.br/curso/excel-para-ciencia-de-dados-basico", 15);
         curso(marina, "Storytelling e Técnicas de Apresentação", "FGV",
-                "Comunicação assertiva, empatia e apresentações corporativas para recolocação ou promoção.",
+                "Comunicação, assertividade e apresentações. Página direta do curso gratuito FGV.",
                 "Comunicação, Liderança",
-                "https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/storytelling-e-tecnicas-de-apresentacao-conceitos-gerais-de-comunicacao", 16);
+                "https://cursosgratuitos.fgv.br/curso/storytelling-e-tecnicas-de-apresentacao-conceitos-gerais-de-comunicacao", 16);
         curso(marina, "Excel na Prática", "Fundação Bradesco",
-                "Curso gratuito da Escola Virtual com planilhas, funções e gráficos para o dia a dia profissional.",
+                "Curso gratuito da Escola Virtual: planilhas, funções e gráficos. Link direto da ficha do curso.",
                 "Excel, Informática",
                 "https://www.ev.org.br/cursos/excel-na-pratica", 16);
+        curso(marina, "Comunicação Escrita: Ortografia, Gramática e Texto", "Fundação Bradesco",
+                "Escrita profissional clara para e-mails e documentos. Link direto da ficha do curso na Escola Virtual.",
+                "Comunicação, Organização",
+                "https://www.ev.org.br/cursos/comunicacao_escrita", 20);
         curso(marina, "Introdução ao Power BI", "Microsoft Learn",
-                "Trilha oficial para criar relatórios e painéis — link direto da formação, sem passar pelo catálogo genérico.",
+                "Trilha oficial Microsoft para relatórios e painéis — abre direto na formação.",
                 "Power BI, Excel",
                 "https://learn.microsoft.com/pt-br/training/paths/get-started-power-bi/", 4);
         curso(marina, "Spring Boot Expert: JPA, REST e AWS", "Udemy",
-                "API REST com Java e Spring Boot, alinhada às vagas de desenvolvimento.",
+                "API REST com Java e Spring Boot. Página direta do curso na Udemy.",
                 "Java, Spring, SQL",
                 "https://www.udemy.com/course/spring-boot-expert/", 58);
         curso(marina, "Liderança e Gestão de Pessoas", "Udemy",
-                "Liderança, comunicação e gestão de equipes para quem busca promoção.",
+                "Liderança e comunicação para promoção. Página direta do curso na Udemy.",
                 "Liderança, Comunicação",
                 "https://www.udemy.com/course/lideranca-gestao-de-pessoas-completo-mba/", 11);
     }

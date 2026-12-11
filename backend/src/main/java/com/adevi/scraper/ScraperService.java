@@ -22,7 +22,7 @@ import java.util.Set;
 public class ScraperService {
 
     private static final Logger LOG = LoggerFactory.getLogger(ScraperService.class);
-    private static final String URL_FGV = "https://educacao-executiva.fgv.br/cursos/online";
+    private static final String URL_FGV = "https://cursosgratuitos.fgv.br/";
     private static final String URL_BRADESCO = "https://www.ev.org.br/cursos";
     private static final int LIMITE_POR_FONTE = 12;
 
@@ -132,13 +132,16 @@ public class ScraperService {
                 || limpo.equals("https://educacao-executiva.fgv.br/cursos")
                 || limpo.equals("https://educacao-executiva.fgv.br/cursos/online")
                 || limpo.equals("https://educacao-executiva.fgv.br/cursos/gratuitos")
+                || limpo.equals("https://cursosgratuitos.fgv.br")
                 || limpo.equals("https://www.ev.org.br")
                 || limpo.equals("https://www.ev.org.br/cursos")
                 || limpo.equals("https://ev.org.br")
                 || limpo.equals("https://ev.org.br/cursos")) {
             return false;
         }
-        return limpo.contains("/cursos/") && limpo.split("/").length >= 5;
+        boolean fgvCurso = limpo.contains("cursosgratuitos.fgv.br/curso/");
+        boolean paginaCurso = limpo.contains("/cursos/") && limpo.split("/").length >= 5;
+        return fgvCurso || paginaCurso;
     }
 
     private record Coleta(int novos, String resumo) {

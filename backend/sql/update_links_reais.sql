@@ -1,4 +1,74 @@
-﻿UPDATE vagas SET
+﻿-- Atualiza seed local com links diretos (páginas do curso/vaga, não catálogo).
+
+UPDATE cursos SET
+  titulo='Excel para Ciência de Dados – Básico',
+  instituicao='FGV',
+  descricao='Planilhas, fórmulas, gráficos e tabelas dinâmicas. Página direta do curso gratuito FGV.',
+  habilidades_ensinadas='Excel, Organização',
+  link_afiliado='https://cursosgratuitos.fgv.br/curso/excel-para-ciencia-de-dados-basico',
+  carga_horaria=15
+WHERE id=1;
+
+UPDATE cursos SET
+  titulo='Storytelling e Técnicas de Apresentação',
+  instituicao='FGV',
+  descricao='Comunicação, assertividade e apresentações. Página direta do curso gratuito FGV.',
+  habilidades_ensinadas='Comunicação, Liderança',
+  link_afiliado='https://cursosgratuitos.fgv.br/curso/storytelling-e-tecnicas-de-apresentacao-conceitos-gerais-de-comunicacao',
+  carga_horaria=16
+WHERE id=2;
+
+UPDATE cursos SET
+  titulo='Excel na Prática',
+  instituicao='Fundação Bradesco',
+  descricao='Curso gratuito da Escola Virtual: planilhas, funções e gráficos. Link direto da ficha do curso.',
+  habilidades_ensinadas='Excel, Informática',
+  link_afiliado='https://www.ev.org.br/cursos/excel-na-pratica',
+  carga_horaria=16
+WHERE id=3;
+
+UPDATE cursos SET
+  titulo='Introdução ao Power BI',
+  instituicao='Microsoft Learn',
+  descricao='Trilha oficial Microsoft para relatórios e painéis — abre direto na formação.',
+  habilidades_ensinadas='Power BI, Excel',
+  link_afiliado='https://learn.microsoft.com/pt-br/training/paths/get-started-power-bi/',
+  carga_horaria=4
+WHERE id=4;
+
+UPDATE cursos SET
+  titulo='Spring Boot Expert: JPA, REST e AWS',
+  instituicao='Udemy',
+  descricao='API REST com Java e Spring Boot. Página direta do curso na Udemy.',
+  habilidades_ensinadas='Java, Spring, SQL',
+  link_afiliado='https://www.udemy.com/course/spring-boot-expert/',
+  carga_horaria=58
+WHERE id=5;
+
+UPDATE cursos SET
+  titulo='Liderança e Gestão de Pessoas',
+  instituicao='Udemy',
+  descricao='Liderança e comunicação para promoção. Página direta do curso na Udemy.',
+  habilidades_ensinadas='Liderança, Comunicação',
+  link_afiliado='https://www.udemy.com/course/lideranca-gestao-de-pessoas-completo-mba/',
+  carga_horaria=11
+WHERE id=6;
+
+INSERT INTO cursos (titulo, instituicao, descricao, habilidades_ensinadas, link_afiliado, carga_horaria, origem, criador_id)
+SELECT
+  'Comunicação Escrita: Ortografia, Gramática e Texto',
+  'Fundação Bradesco',
+  'Escrita profissional clara para e-mails e documentos. Link direto da ficha do curso na Escola Virtual.',
+  'Comunicação, Organização',
+  'https://www.ev.org.br/cursos/comunicacao_escrita',
+  20,
+  'manual',
+  3
+WHERE NOT EXISTS (
+  SELECT 1 FROM cursos WHERE link_afiliado = 'https://www.ev.org.br/cursos/comunicacao_escrita'
+);
+
+UPDATE vagas SET
   titulo='Analista de Suporte - Atendimento ao Cliente',
   empresa='Gupy',
   descricao='Atendimento remoto B2B/B2C na plataforma Gupy: resolução na primeira interação, triagem e base de conhecimento.',
@@ -87,60 +157,3 @@ UPDATE vagas SET
   link_comprovante='https://www.sistemab.org/',
   ativa=1
 WHERE id=6;
-
-UPDATE cursos SET
-  titulo='Excel para Ciência de Dados – Básico',
-  instituicao='FGV',
-  descricao='Planilhas, fórmulas, gráficos e tabelas dinâmicas para quem volta ao mercado ou muda de área.',
-  habilidades_ensinadas='Excel, Organização',
-  link_afiliado='https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/excel-para-ciencia-de-dados-basico',
-  carga_horaria=15
-WHERE id=1;
-
-UPDATE cursos SET
-  titulo='Storytelling e Técnicas de Apresentação',
-  instituicao='FGV',
-  descricao='Comunicação assertiva, empatia e apresentações corporativas para recolocação ou promoção.',
-  habilidades_ensinadas='Comunicação, Liderança',
-  link_afiliado='https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/storytelling-e-tecnicas-de-apresentacao-conceitos-gerais-de-comunicacao',
-  carga_horaria=16
-WHERE id=2;
-
-UPDATE cursos SET
-  titulo='Excel na Prática',
-  instituicao='Fundação Bradesco',
-  descricao='Curso gratuito da Escola Virtual com planilhas, funções e gráficos para o dia a dia profissional.',
-  habilidades_ensinadas='Excel, Informática',
-  link_afiliado='https://www.ev.org.br/cursos/excel-na-pratica',
-  carga_horaria=16
-WHERE id=3;
-
-UPDATE cursos SET
-  titulo='Introdução ao Power BI',
-  instituicao='Microsoft Learn',
-  descricao='Trilha oficial para criar relatórios e painéis — link direto da formação, sem passar pelo catálogo genérico.',
-  habilidades_ensinadas='Power BI, Excel',
-  link_afiliado='https://learn.microsoft.com/pt-br/training/paths/get-started-power-bi/',
-  carga_horaria=4
-WHERE id=4;
-
-UPDATE cursos SET
-  titulo='Spring Boot Expert: JPA, REST e AWS',
-  instituicao='Udemy',
-  descricao='API REST com Java e Spring Boot, alinhada às vagas de desenvolvimento.',
-  habilidades_ensinadas='Java, Spring, SQL',
-  link_afiliado='https://www.udemy.com/course/spring-boot-expert/',
-  carga_horaria=58
-WHERE id=5;
-
-UPDATE cursos SET
-  titulo='Liderança e Gestão de Pessoas',
-  instituicao='Udemy',
-  descricao='Liderança, comunicação e gestão de equipes para quem busca promoção.',
-  habilidades_ensinadas='Liderança, Comunicação',
-  link_afiliado='https://www.udemy.com/course/lideranca-gestao-de-pessoas-completo-mba/',
-  carga_horaria=11
-WHERE id=6;
-
-SELECT id, titulo, empresa, link_candidatura FROM vagas;
-SELECT id, titulo, instituicao, link_afiliado FROM cursos;
