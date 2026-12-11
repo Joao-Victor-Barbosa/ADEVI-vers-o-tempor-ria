@@ -40,6 +40,9 @@ public class Usuario {
     @Column(nullable = false, length = 40)
     private StatusCarreira statusCarreira;
 
+    @Column(nullable = false)
+    private boolean master = false;
+
     @JsonIgnore
     @OneToMany(mappedBy = "criador", cascade = CascadeType.ALL, orphanRemoval = true)
     private List<Vaga> vagas = new ArrayList<>();
@@ -94,6 +97,14 @@ public class Usuario {
 
     public void setStatusCarreira(StatusCarreira statusCarreira) {
         this.statusCarreira = statusCarreira;
+    }
+
+    public boolean isMaster() {
+        return master;
+    }
+
+    public void setMaster(boolean master) {
+        this.master = master;
     }
 
     public List<Vaga> getVagas() {

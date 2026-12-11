@@ -33,7 +33,8 @@ public final class UsuarioDtos {
             String nome,
             String email,
             String habilidades,
-            StatusCarreira statusCarreira
+            StatusCarreira statusCarreira,
+            boolean master
     ) {
     }
 }

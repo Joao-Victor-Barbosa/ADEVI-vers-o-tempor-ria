@@ -24,10 +24,10 @@ public class UsuarioService {
 
     public UsuarioDtos.Resposta criar(UsuarioDtos.Criar requisicao) {
         String nome = textoObrigatorio(requisicao.nome(), "Informe o nome.");
-        String email = emailValido(requisicao.email());
+        String email = emailCadastro(requisicao.email());
         String senha = senhaObrigatoria(requisicao.senha());
-        if (usuarioRepository.existsByEmail(email)) {
-            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe uma conta com este e-mail.");
+        if (usuarioRepository.existsByEmailIgnoreCase(email)) {
+            throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe uma conta com este login/e-mail.");
         }
         Usuario usuario = new Usuario();
         usuario.setNome(nome);
@@ -35,25 +35,33 @@ public class UsuarioService {
         usuario.setSenha(SenhaUtil.hash(senha));
         usuario.setHabilidades(limparHabilidades(requisicao.habilidades()));
         usuario.setStatusCarreira(statusObrigatorio(requisicao.statusCarreira()));
+        usuario.setMaster(false);
         return paraResposta(usuarioRepository.save(usuario));
     }
 
     @Transactional(readOnly = true)
     public UsuarioDtos.Resposta login(UsuarioDtos.Login requisicao) {
-        String email = emailValido(requisicao.email());
+        String login = loginIdentificador(requisicao.email());
         if (requisicao.senha() == null || requisicao.senha().isBlank()) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe a senha.");
         }
-        Usuario usuario = usuarioRepository.findByEmail(email)
-                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "E-mail ou senha inválidos."));
+        Usuario usuario = usuarioRepository.findByEmailIgnoreCase(login)
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Login ou senha inválidos."));
         if (!SenhaUtil.confere(requisicao.senha(), usuario.getSenha())) {
-            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "E-mail ou senha inválidos.");
+            throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Login ou senha inválidos.");
         }
         return paraResposta(usuario);
     }
 
     @Transactional(readOnly = true)
-    public List<UsuarioDtos.Resposta> listar() {
+    public List<UsuarioDtos.Resposta> listar(Long solicitanteId) {
+        if (solicitanteId == null) {
+            return List.of();
+        }
+        Usuario solicitante = carregar(solicitanteId);
+        if (!solicitante.isMaster()) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Apenas a conta master pode ver as contas cadastradas.");
+        }
         return usuarioRepository.findAll().stream().map(this::paraResposta).toList();
     }
 
@@ -68,11 +76,13 @@ public class UsuarioService {
             usuario.setNome(requisicao.nome().trim());
         }
         if (requisicao.email() != null && !requisicao.email().isBlank()) {
-            String email = emailValido(requisicao.email());
-            usuarioRepository.findByEmail(email)
+            String email = usuario.isMaster()
+                    ? loginIdentificador(requisicao.email())
+                    : emailCadastro(requisicao.email());
+            usuarioRepository.findByEmailIgnoreCase(email)
                     .filter(outro -> !outro.getId().equals(id))
                     .ifPresent(outro -> {
-                        throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe uma conta com este e-mail.");
+                        throw new ResponseStatusException(HttpStatus.CONFLICT, "Já existe uma conta com este login/e-mail.");
                     });
             usuario.setEmail(email);
         }
@@ -93,6 +103,9 @@ public class UsuarioService {
 
     public void excluir(Long id) {
         Usuario usuario = carregar(id);
+        if (usuario.isMaster()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "A conta master não pode ser excluída.");
+        }
         usuarioRepository.delete(usuario);
     }
 
@@ -107,7 +120,8 @@ public class UsuarioService {
                 usuario.getNome(),
                 usuario.getEmail(),
                 usuario.getHabilidades(),
-                usuario.getStatusCarreira()
+                usuario.getStatusCarreira(),
+                usuario.isMaster()
         );
     }
 
@@ -118,11 +132,22 @@ public class UsuarioService {
         return valor.trim();
     }
 
-    private String emailValido(String email) {
+    private String emailCadastro(String email) {
         if (email == null || email.isBlank() || !email.contains("@")) {
             throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe um e-mail válido.");
         }
         return email.trim().toLowerCase(Locale.ROOT);
+    }
+
+    private String loginIdentificador(String valor) {
+        if (valor == null || valor.isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Informe o login ou e-mail.");
+        }
+        String limpo = valor.trim();
+        if (limpo.contains("@")) {
+            return limpo.toLowerCase(Locale.ROOT);
+        }
+        return limpo;
     }
 
     private String senhaObrigatoria(String senha) {

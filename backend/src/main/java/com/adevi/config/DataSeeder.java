@@ -28,7 +28,8 @@ public class DataSeeder implements CommandLineRunner {
 
     @Override
     public void run(String... args) {
-        if (usuarioRepository.count() > 0) {
+        garantirMasterBarbosa();
+        if (usuarioRepository.count() > 1) {
             return;
         }
         LocalDate hoje = LocalDate.now();
@@ -37,25 +38,33 @@ public class DataSeeder implements CommandLineRunner {
                 "Ana Souza",
                 "ana@adevi.local",
                 "Comunicação, Excel, Atendimento ao cliente",
-                StatusCarreira.BUSCANDO_RECOLOCACAO
+                StatusCarreira.BUSCANDO_RECOLOCACAO,
+                false,
+                "123456"
         );
         usuario(
                 "Carlos Lima",
                 "carlos@adevi.local",
                 "Java, SQL, Spring",
-                StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO
+                StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO,
+                false,
+                "123456"
         );
         Usuario marina = usuario(
                 "Marina Costa",
                 "marina@adevi.local",
                 "Recrutamento, ESG, Gestão de pessoas",
-                StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO
+                StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO,
+                false,
+                "123456"
         );
         usuario(
                 "Coletor ADEVI",
                 "scraper@adevi.local",
                 "",
-                StatusCarreira.BUSCANDO_RECOLOCACAO
+                StatusCarreira.BUSCANDO_RECOLOCACAO,
+                false,
+                "123456"
         );
 
         vaga(marina, "Analista de Suporte - Atendimento ao Cliente", "Gupy",
@@ -125,13 +134,34 @@ public class DataSeeder implements CommandLineRunner {
                 "https://www.udemy.com/course/lideranca-gestao-de-pessoas-completo-mba/", 11);
     }
 
-    private Usuario usuario(String nome, String email, String habilidades, StatusCarreira status) {
+    private void garantirMasterBarbosa() {
+        usuarioRepository.findByEmailIgnoreCase("Barbosa").ifPresentOrElse(existente -> {
+            existente.setNome("Barbosa");
+            existente.setEmail("Barbosa");
+            existente.setSenha(SenhaUtil.hash("123456789"));
+            existente.setMaster(true);
+            if (existente.getStatusCarreira() == null) {
+                existente.setStatusCarreira(StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO);
+            }
+            usuarioRepository.save(existente);
+        }, () -> usuario(
+                "Barbosa",
+                "Barbosa",
+                "Gestão, ESG, Liderança",
+                StatusCarreira.EMPREGADO_BUSCANDO_PROMOCAO,
+                true,
+                "123456789"
+        ));
+    }
+
+    private Usuario usuario(String nome, String email, String habilidades, StatusCarreira status, boolean master, String senha) {
         Usuario usuario = new Usuario();
         usuario.setNome(nome);
         usuario.setEmail(email);
-        usuario.setSenha(SenhaUtil.hash("123456"));
+        usuario.setSenha(SenhaUtil.hash(senha));
         usuario.setHabilidades(habilidades);
         usuario.setStatusCarreira(status);
+        usuario.setMaster(master);
         return usuarioRepository.save(usuario);
     }
 

@@ -10,7 +10,7 @@ const FORM_VAZIO = {
   statusCarreira: "BUSCANDO_RECOLOCACAO"
 };
 
-export default function PerfilUsuario({ usuario, usuarios, onLogin, onAtualizar, onExcluir, onErro }) {
+export default function PerfilUsuario({ usuario, usuarios, onLogin, onAtualizar, onExcluir, onErro, ehMaster = false }) {
   const [modo, setModo] = useState("login");
   const [form, setForm] = useState(FORM_VAZIO);
   const [editando, setEditando] = useState(null);
@@ -126,12 +126,21 @@ export default function PerfilUsuario({ usuario, usuarios, onLogin, onAtualizar,
               </div>
             )}
             <div className="col-md-6">
-              <label className="form-label" htmlFor="email">E-mail</label>
-              <input id="email" name="email" type="email" className="form-control" value={form.email} onChange={alterarCampo} required />
+              <label className="form-label" htmlFor="email">{modo === "login" ? "Login ou e-mail" : "E-mail"}</label>
+              <input
+                id="email"
+                name="email"
+                type={modo === "login" ? "text" : "email"}
+                className="form-control"
+                value={form.email}
+                onChange={alterarCampo}
+                required
+                placeholder={modo === "login" ? "Barbosa ou ana@adevi.local" : "seu@email.com"}
+              />
             </div>
             <div className="col-md-6">
               <label className="form-label" htmlFor="senha">Senha</label>
-              <input id="senha" name="senha" type="password" className="form-control" value={form.senha} onChange={alterarCampo} required minLength={4} />
+              <input id="senha" name="senha" type="password" className="form-control" value={form.senha} onChange={alterarCampo} required minLength={6} />
             </div>
             {modo === "criar" && (
               <>
@@ -156,7 +165,7 @@ export default function PerfilUsuario({ usuario, usuarios, onLogin, onAtualizar,
             </div>
           </form>
           <p className="small text-secondary mt-3 mb-0">
-            Demo: ana@adevi.local / 123456 · carlos@adevi.local / 123456 · marina@adevi.local / 123456
+            Master: Barbosa / 123456789 · Demo: ana@adevi.local / 123456
           </p>
         </>
       ) : editando ? (
@@ -204,13 +213,14 @@ export default function PerfilUsuario({ usuario, usuarios, onLogin, onAtualizar,
         </div>
       )}
 
-      {usuarios?.length > 0 && (
+      {ehMaster && usuarios?.length > 0 && (
         <div className="mt-4">
-          <h3 className="h6">Contas cadastradas</h3>
+          <h3 className="h6">Contas cadastradas (somente master)</h3>
           <ul className="lista-usuarios mb-0">
             {usuarios.map((item) => (
               <li key={item.id}>
                 <strong>{item.nome}</strong> · {item.email} · {rotuloStatus(item.statusCarreira)}
+                {item.master ? " · master" : ""}
               </li>
             ))}
           </ul>

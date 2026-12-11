@@ -37,6 +37,8 @@ export default function App() {
   const [itemEdicao, setItemEdicao] = useState(null);
   const [salvando, setSalvando] = useState(false);
 
+  const ehMaster = Boolean(usuario?.master);
+
   const persistirUsuario = useCallback((valor) => {
     setUsuario(valor);
     if (valor) {
@@ -47,13 +49,18 @@ export default function App() {
   }, []);
 
   const carregarUsuarios = useCallback(async () => {
+    if (!usuario?.master || !usuario?.id) {
+      setUsuarios([]);
+      return;
+    }
     try {
-      const lista = await api.listarUsuarios();
+      const lista = await api.listarUsuarios(usuario.id);
       setUsuarios(lista || []);
     } catch (erroApi) {
+      setUsuarios([]);
       setErro(erroApi.message);
     }
-  }, []);
+  }, [usuario]);
 
   const carregarOportunidades = useCallback(async () => {
     setCarregandoLista(true);
@@ -61,14 +68,14 @@ export default function App() {
     try {
       if (visao === "empregos") {
         const lista = await api.listarVagas({
-          q: busca,
+          busca,
           apenasEsg: apenasEsg ? "true" : "",
           usuarioId: usuario?.id || ""
         });
         setVagas(lista || []);
       } else {
         const lista = await api.listarCursos({
-          q: busca,
+          busca,
           usuarioId: usuario?.id || ""
         });
         setCursos(lista || []);
@@ -85,16 +92,18 @@ export default function App() {
   }, [carregarUsuarios]);
 
   useEffect(() => {
-    carregarOportunidades();
-  }, [carregarOportunidades]);
+    if (pagina === "oportunidades") {
+      carregarOportunidades();
+    }
+  }, [carregarOportunidades, pagina]);
 
   const podeGerir = Boolean(usuario);
-
   const listaAtual = useMemo(() => (visao === "empregos" ? vagas : cursos), [visao, vagas, cursos]);
 
   function abrirCriacao() {
     if (!usuario) {
       setErro("Entre na sua conta para criar oportunidades.");
+      setPagina("conta");
       return;
     }
     setItemEdicao(null);
@@ -114,20 +123,17 @@ export default function App() {
     setSalvando(true);
     setErro("");
     try {
+      const corpo = { ...form, criadorId: usuario.id };
       if (visao === "empregos") {
-        const corpo = { ...form, criadorId: usuario.id };
         if (itemEdicao) {
           await api.atualizarVaga(itemEdicao.id, corpo);
         } else {
           await api.criarVaga(corpo);
         }
+      } else if (itemEdicao) {
+        await api.atualizarCurso(itemEdicao.id, corpo);
       } else {
-        const corpo = { ...form, criadorId: usuario.id };
-        if (itemEdicao) {
-          await api.atualizarCurso(itemEdicao.id, corpo);
-        } else {
-          await api.criarCurso(corpo);
-        }
+        await api.criarCurso(corpo);
       }
       setModalAberto(false);
       setItemEdicao(null);
@@ -173,6 +179,20 @@ export default function App() {
     }
   }
 
+  function renderAlerta() {
+    if (!erro && !aviso) {
+      return null;
+    }
+    return (
+      <div className={`alerta ${erro ? "alerta-erro" : "alerta-ok"}`} role="status">
+        <span>{erro || aviso}</span>
+        <button type="button" className="link-fantasma" onClick={() => { setErro(""); setAviso(""); }}>
+          Fechar
+        </button>
+      </div>
+    );
+  }
+
   return (
     <div className="app-shell">
       <Navbar
@@ -181,145 +201,146 @@ export default function App() {
         visao={visao}
         onVisao={setVisao}
         usuario={usuario}
-        onSair={() => persistirUsuario(null)}
+        onSair={() => {
+          persistirUsuario(null);
+          setUsuarios([]);
+          setPagina("inicio");
+        }}
       />
 
       <main>
-        {pagina === "sobre" ? (
-          <SecaoImpactoODS variante="completa" />
-        ) : pagina === "assedio" ? (
+        {pagina === "inicio" && (
+          <section className="hero-home">
+            <div className="container">
+              <SecaoImpactoODS variante="resumo" />
+            </div>
+          </section>
+        )}
+
+        {pagina === "sobre" && <SecaoImpactoODS variante="completa" />}
+
+        {pagina === "assedio" && (
           <div className="container py-4">
             <SecaoAssedioMPT />
           </div>
-        ) : (
-          <>
-            <section className="hero-home">
-              <div className="container">
-                <SecaoImpactoODS variante="resumo" />
+        )}
+
+        {pagina === "conta" && (
+          <div className="container py-4">
+            {renderAlerta()}
+            <PerfilUsuario
+              usuario={usuario}
+              usuarios={usuarios}
+              ehMaster={ehMaster}
+              onLogin={(valor) => {
+                persistirUsuario(valor);
+                setAviso(`Olá, ${valor.nome}.`);
+              }}
+              onAtualizar={(valor) => {
+                persistirUsuario(valor);
+                setAviso("Perfil atualizado.");
+              }}
+              onExcluir={() => {
+                persistirUsuario(null);
+                setUsuarios([]);
+                setAviso("Conta excluída.");
+              }}
+              onErro={setErro}
+            />
+          </div>
+        )}
+
+        {pagina === "oportunidades" && (
+          <div className="container py-4">
+            {renderAlerta()}
+
+            {visao === "cursos" && <AdBanner />}
+
+            <section className="painel mb-4">
+              <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
+                <div>
+                  <p className="kicker mb-1">{visao === "empregos" ? "Empregos" : "Cursos"}</p>
+                  <h2 className="h4 mb-0">
+                    {visao === "empregos" ? "Vagas com aptidão e Selo ESG" : "Cursos recomendados para o que ainda falta"}
+                  </h2>
+                </div>
+                <div className="d-flex flex-wrap gap-2">
+                  <button type="button" className="btn btn-gold" onClick={abrirCriacao}>
+                    {visao === "empregos" ? "Nova vaga" : "Novo curso"}
+                  </button>
+                  {visao === "cursos" && (
+                    <button type="button" className="btn btn-outline-secondary" onClick={executarScraper}>
+                      Rodar scraper
+                    </button>
+                  )}
+                </div>
+              </div>
+
+              <div className="row g-3 align-items-end">
+                <div className="col-md-7">
+                  <label className="form-label" htmlFor="busca">Busca</label>
+                  <input
+                    id="busca"
+                    className="form-control"
+                    value={busca}
+                    onChange={(evento) => setBusca(evento.target.value)}
+                    placeholder={visao === "empregos" ? "Cargo, empresa ou habilidade" : "Curso, instituição ou habilidade"}
+                  />
+                </div>
+                {visao === "empregos" && (
+                  <div className="col-md-5">
+                    <div className="form-check mt-4">
+                      <input
+                        id="apenasEsg"
+                        type="checkbox"
+                        className="form-check-input"
+                        checked={apenasEsg}
+                        onChange={(evento) => setApenasEsg(evento.target.checked)}
+                      />
+                      <label className="form-check-label" htmlFor="apenasEsg">
+                        🌿 Apenas empresas com Selo ESG Verificado
+                      </label>
+                    </div>
+                  </div>
+                )}
               </div>
             </section>
 
-            <div className="container py-4">
-              {(erro || aviso) && (
-                <div className={`alerta ${erro ? "alerta-erro" : "alerta-ok"}`} role="status">
-                  <span>{erro || aviso}</span>
-                  <button type="button" className="link-fantasma" onClick={() => { setErro(""); setAviso(""); }}>
-                    Fechar
-                  </button>
-                </div>
-              )}
-
-              <PerfilUsuario
-                usuario={usuario}
-                usuarios={usuarios}
-                onLogin={(valor) => {
-                  persistirUsuario(valor);
-                  setAviso(`Olá, ${valor.nome}. Suas habilidades entram no cálculo de aptidão e nas recomendações.`);
-                  carregarUsuarios();
-                }}
-                onAtualizar={(valor) => {
-                  persistirUsuario(valor);
-                  setAviso("Perfil atualizado.");
-                  carregarUsuarios();
-                }}
-                onExcluir={() => {
-                  persistirUsuario(null);
-                  setAviso("Conta excluída.");
-                  carregarUsuarios();
-                }}
-                onErro={setErro}
+            {visao === "empregos" && (
+              <DestaquesVagas
+                vagas={vagas}
+                podeGerir={podeGerir}
+                onEditar={abrirEdicao}
+                onExcluir={excluirOportunidade}
               />
+            )}
 
-              <AdBanner />
-
-              <section className="painel mb-4">
-                <div className="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-3">
-                  <div>
-                    <p className="kicker mb-1">{visao === "empregos" ? "Empregos" : "Cursos"}</p>
-                    <h2 className="h4 mb-0">
-                      {visao === "empregos" ? "Vagas com aptidão e Selo ESG" : "Cursos recomendados para o que ainda falta"}
-                    </h2>
-                  </div>
-                  <div className="d-flex flex-wrap gap-2">
-                    <button type="button" className="btn btn-gold" onClick={abrirCriacao}>
-                      {visao === "empregos" ? "Nova vaga" : "Novo curso"}
-                    </button>
-                    {visao === "cursos" && (
-                      <button type="button" className="btn btn-outline-secondary" onClick={executarScraper}>
-                        Rodar scraper
-                      </button>
-                    )}
-                  </div>
+            <section className="mb-4" aria-live="polite">
+              <div className="d-flex justify-content-between align-items-center mb-3">
+                <h2 className="h5 mb-0">
+                  {carregandoLista ? "Carregando..." : `${listaAtual.length} resultado(s)`}
+                </h2>
+              </div>
+              {listaAtual.length === 0 && !carregandoLista ? (
+                <div className="painel">
+                  <p className="mb-0">Nenhum resultado com os filtros atuais.</p>
                 </div>
-
-                <div className="row g-3 align-items-end">
-                  <div className="col-md-7">
-                    <label className="form-label" htmlFor="busca">Busca</label>
-                    <input
-                      id="busca"
-                      className="form-control"
-                      value={busca}
-                      onChange={(evento) => setBusca(evento.target.value)}
-                      placeholder={visao === "empregos" ? "Cargo, empresa ou habilidade" : "Curso, instituição ou habilidade"}
+              ) : (
+                <div className="grade-oportunidades">
+                  {listaAtual.map((item) => (
+                    <CardOportunidade
+                      key={`${visao}-${item.id}`}
+                      tipo={visao === "empregos" ? "vaga" : "curso"}
+                      item={item}
+                      podeGerir={podeGerir && (!item.criadorId || item.criadorId === usuario?.id || ehMaster)}
+                      onEditar={abrirEdicao}
+                      onExcluir={excluirOportunidade}
                     />
-                  </div>
-                  {visao === "empregos" && (
-                    <div className="col-md-5">
-                      <div className="form-check mt-4">
-                        <input
-                          id="apenasEsg"
-                          type="checkbox"
-                          className="form-check-input"
-                          checked={apenasEsg}
-                          onChange={(evento) => setApenasEsg(evento.target.checked)}
-                        />
-                        <label className="form-check-label" htmlFor="apenasEsg">
-                          🌿 Apenas empresas com Selo ESG Verificado
-                        </label>
-                      </div>
-                    </div>
-                  )}
+                  ))}
                 </div>
-              </section>
-
-              {visao === "empregos" && (
-                <DestaquesVagas
-                  vagas={vagas}
-                  podeGerir={podeGerir}
-                  onEditar={abrirEdicao}
-                  onExcluir={excluirOportunidade}
-                />
               )}
-
-              <section className="mb-4" aria-live="polite">
-                <div className="d-flex justify-content-between align-items-center mb-3">
-                  <h2 className="h5 mb-0">
-                    {carregandoLista ? "Carregando..." : `${listaAtual.length} resultado(s)`}
-                  </h2>
-                </div>
-                {listaAtual.length === 0 && !carregandoLista ? (
-                  <div className="painel">
-                    <p className="mb-0">Nenhum resultado com os filtros atuais.</p>
-                  </div>
-                ) : (
-                  <div className="grade-oportunidades">
-                    {listaAtual.map((item) => (
-                      <CardOportunidade
-                        key={`${visao}-${item.id}`}
-                        tipo={visao === "empregos" ? "vaga" : "curso"}
-                        item={item}
-                        podeGerir={podeGerir && (!item.criadorId || item.criadorId === usuario?.id)}
-                        onEditar={abrirEdicao}
-                        onExcluir={excluirOportunidade}
-                      />
-                    ))}
-                  </div>
-                )}
-              </section>
-
-              {visao === "empregos" && <SecaoAssedioMPT />}
-            </div>
-          </>
+            </section>
+          </div>
         )}
       </main>
 

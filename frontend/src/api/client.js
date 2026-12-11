@@ -46,7 +46,7 @@ function consulta(params) {
 }
 
 export const api = {
-  listarUsuarios: () => request("/usuarios"),
+  listarUsuarios: (solicitanteId) => request(`/usuarios${consulta({ solicitanteId })}`),
   criarUsuario: (corpo) => request("/usuarios", { method: "POST", body: JSON.stringify(corpo) }),
   login: (corpo) => request("/usuarios/login", { method: "POST", body: JSON.stringify(corpo) }),
   atualizarUsuario: (id, corpo) => request(`/usuarios/${id}`, { method: "PUT", body: JSON.stringify(corpo) }),

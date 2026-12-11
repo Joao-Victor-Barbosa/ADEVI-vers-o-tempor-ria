@@ -10,6 +10,7 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.PutMapping;
 import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.util.List;
@@ -36,8 +37,8 @@ public class UsuarioController {
     }
 
     @GetMapping
-    public List<UsuarioDtos.Resposta> listar() {
-        return usuarioService.listar();
+    public List<UsuarioDtos.Resposta> listar(@RequestParam(required = false) Long solicitanteId) {
+        return usuarioService.listar(solicitanteId);
     }
 
     @GetMapping("/{id}")
