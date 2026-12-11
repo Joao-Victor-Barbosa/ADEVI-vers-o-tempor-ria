@@ -77,6 +77,10 @@ public class ScraperService {
                 if (!combinado.contains("curso") && !combinado.contains("trilha") && !combinado.contains("capacit")) {
                     continue;
                 }
+                // Mantém só links de página do curso (evita home/catálogo genérico).
+                if (!pareceLinkDiretoDeCurso(href)) {
+                    continue;
+                }
                 if (!vistosNestaExecucao.add(href)) {
                     continue;
                 }
@@ -117,6 +121,24 @@ public class ScraperService {
             coletor.setStatusCarreira(StatusCarreira.BUSCANDO_RECOLOCACAO);
             return usuarioRepository.save(coletor);
         });
+    }
+
+    private boolean pareceLinkDiretoDeCurso(String href) {
+        String limpo = href.split("#")[0].split("\\?")[0].toLowerCase(Locale.ROOT);
+        if (limpo.endsWith("/")) {
+            limpo = limpo.substring(0, limpo.length() - 1);
+        }
+        if (limpo.equals("https://educacao-executiva.fgv.br")
+                || limpo.equals("https://educacao-executiva.fgv.br/cursos")
+                || limpo.equals("https://educacao-executiva.fgv.br/cursos/online")
+                || limpo.equals("https://educacao-executiva.fgv.br/cursos/gratuitos")
+                || limpo.equals("https://www.ev.org.br")
+                || limpo.equals("https://www.ev.org.br/cursos")
+                || limpo.equals("https://ev.org.br")
+                || limpo.equals("https://ev.org.br/cursos")) {
+            return false;
+        }
+        return limpo.contains("/cursos/") && limpo.split("/").length >= 5;
     }
 
     private record Coleta(int novos, String resumo) {

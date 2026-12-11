@@ -58,67 +58,67 @@ public class DataSeeder implements CommandLineRunner {
                 StatusCarreira.BUSCANDO_RECOLOCACAO
         );
 
-        vaga(marina, "Analista de Atendimento", "Aurora Serviços",
-                "Primeiro contato com clientes em recolocação e transição. Jornada remota, com escuta e registro de demandas.",
+        vaga(marina, "Analista de Suporte - Atendimento ao Cliente", "Gupy",
+                "Atendimento remoto B2B/B2C na plataforma Gupy: resolução na primeira interação, triagem e base de conhecimento.",
                 "Comunicação, Excel, Atendimento ao cliente",
-                "Remoto", "https://example.com/vagas/aurora-atendimento",
-                hoje.minusDays(1), hoje.plusDays(3),
+                "Remoto", "https://vempra.gupy.io/jobs/12589128",
+                hoje.minusDays(1), hoje.plusDays(20),
                 false, null, null);
-        vaga(marina, "Desenvolvedor Java Júnior", "Estaleiro Digital",
-                "API REST e manutenção de sistemas internos. A empresa publica comprovante de certificação ESG.",
+        vaga(marina, "Desenvolvedor Java Jr / Trainee (Microserviços)", "Autbank",
+                "Desenvolver microserviços em Java com Spring Boot, APIs REST, Maven, Git e SQL Server. Vaga real no Gupy.",
                 "Java, SQL, Spring",
-                "São Paulo — SP", "https://example.com/vagas/estaleiro-java",
+                "São Paulo — SP (híbrido)", "https://autbank.gupy.io/jobs/12928737?jobBoardSource=gupy_public_page",
                 hoje, hoje.plusDays(25),
                 true, "ABNT PR 2030", "https://www.abnt.org.br/");
-        vaga(marina, "Assistente Administrativo", "Coletivo Norte",
-                "Rotina de planilhas, organização de documentos e apoio à equipe de gente e gestão.",
+        vaga(marina, "Assistente Administrativo de Serviços de TI (PcD)", "Softplan",
+                "Rotinas administrativas remotas em TI: planilhas, relatórios, suporte à gestão e organização de demandas.",
                 "Excel, Organização, Comunicação",
-                "Híbrido — Recife", "https://example.com/vagas/coletivo-admin",
-                hoje.minusDays(12), hoje.plusDays(5),
+                "Remoto", "https://softplan.gupy.io/jobs/12972064",
+                hoje.minusDays(3), hoje.plusDays(18),
                 false, null, null);
-        vaga(marina, "Analista de Dados", "Horizonte Verde",
-                "Painéis de indicadores sociais e de clima organizacional para uma empresa certificada Sistema B.",
+        vaga(marina, "Analista de Dados PL", "Hitss",
+                "Dashboards financeiros e operacionais com Power BI, DAX, Power Query e SQL. Vaga real no Gupy.",
                 "SQL, Excel, Power BI",
-                "Remoto", "https://example.com/vagas/horizonte-dados",
+                "Remoto", "https://globalhitss.gupy.io/jobs/12879707",
                 hoje.minusDays(1), hoje.plusDays(30),
                 true, "Sistema B", "https://www.sistemab.org/");
-        vaga(marina, "Coordenação de Gente e Gestão", "Oficina Inclusiva",
-                "Liderar um time pequeno de RH com foco em promoção interna e ambiente de trabalho respeitoso.",
+        vaga(marina, "Analista de Gente e Gestão", "Gomes de Matos Consultoria",
+                "RH generalista: recrutamento, treinamento, clima organizacional e indicadores de gente.",
                 "Liderança, Comunicação, Excel",
-                "Rio de Janeiro — RJ", "https://example.com/vagas/oficina-gente",
-                hoje.minusDays(2), hoje.plusDays(2),
+                "Fortaleza — CE", "https://gomesdematos.gupy.io/jobs/12968507",
+                hoje.minusDays(2), hoje.plusDays(15),
                 true, "ABNT PR 2030", "https://www.abnt.org.br/");
-        vaga(marina, "Pessoa Desenvolvedora Pleno", "Nuvem Justa",
-                "Evolução de produto digital com parceria entre engenharia e atendimento. Vaga de promoção interna e contratação externa.",
+        vaga(marina, "Engenharia de Software Backend Java/Kotlin Jr", "Itaú Unibanco",
+                "Microserviços Java/Kotlin, APIs, AWS e CI/CD no time Shared Experience IBBA. Candidatura direta no Gupy.",
                 "Java, Spring, SQL, Comunicação",
-                "Belo Horizonte — MG", "https://example.com/vagas/nuvem-pleno",
+                "São Paulo — SP (híbrido)", "https://vemproitau.gupy.io/jobs/12863024?jobBoardSource=gupy_public_page",
                 hoje, hoje.plusDays(40),
                 true, "Sistema B", "https://www.sistemab.org/");
 
-        curso(marina, "Excel para recolocação profissional", "FGV",
-                "Planilhas, organização de dados e leitura de indicadores para quem volta ao mercado.",
+        curso(marina, "Excel para Ciência de Dados – Básico", "FGV",
+                "Planilhas, fórmulas, gráficos e tabelas dinâmicas para quem volta ao mercado ou muda de área.",
                 "Excel, Organização",
-                "https://educacao-executiva.fgv.br/?ref=adevi-excel", 20);
-        curso(marina, "Comunicação assertiva no trabalho", "FGV",
-                "Escuta, clareza e conversas difíceis em times que buscam promoção ou recolocação.",
+                "https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/excel-para-ciencia-de-dados-basico", 15);
+        curso(marina, "Storytelling e Técnicas de Apresentação", "FGV",
+                "Comunicação assertiva, empatia e apresentações corporativas para recolocação ou promoção.",
                 "Comunicação, Liderança",
-                "https://educacao-executiva.fgv.br/?ref=adevi-comunicacao", 16);
-        curso(marina, "Informática básica e planilhas", "Fundação Bradesco",
-                "Trilha gratuita de informática com ênfase em planilhas para o dia a dia profissional.",
+                "https://educacao-executiva.fgv.br/cursos/online/curta-media-duracao-online/storytelling-e-tecnicas-de-apresentacao-conceitos-gerais-de-comunicacao", 16);
+        curso(marina, "Excel na Prática", "Fundação Bradesco",
+                "Curso gratuito da Escola Virtual com planilhas, funções e gráficos para o dia a dia profissional.",
                 "Excel, Informática",
-                "https://www.ev.org.br/?ref=adevi-planilhas", 30);
-        curso(marina, "Introdução a Power BI", "Fundação Bradesco",
-                "Primeiros painéis para quem precisa de Power BI nas vagas de dados.",
+                "https://www.ev.org.br/cursos/excel-na-pratica", 16);
+        curso(marina, "Introdução ao Power BI", "Microsoft Learn",
+                "Trilha oficial para criar relatórios e painéis — link direto da formação, sem passar pelo catálogo genérico.",
                 "Power BI, Excel",
-                "https://www.ev.org.br/?ref=adevi-powerbi", 18);
-        curso(marina, "Spring Boot: da API ao emprego", "Udemy",
-                "Construção de API REST com Java e Spring, alinhada às vagas de desenvolvimento.",
+                "https://learn.microsoft.com/pt-br/training/paths/get-started-power-bi/", 4);
+        curso(marina, "Spring Boot Expert: JPA, REST e AWS", "Udemy",
+                "API REST com Java e Spring Boot, alinhada às vagas de desenvolvimento.",
                 "Java, Spring, SQL",
-                "https://www.udemy.com/course/spring-boot/?ref=adevi", 24);
-        curso(marina, "Liderança para quem busca promoção", "Udemy",
-                "Práticas de liderança para quem já está empregado e quer o próximo passo.",
+                "https://www.udemy.com/course/spring-boot-expert/", 58);
+        curso(marina, "Liderança e Gestão de Pessoas", "Udemy",
+                "Liderança, comunicação e gestão de equipes para quem busca promoção.",
                 "Liderança, Comunicação",
-                "https://www.udemy.com/course/lideranca/?ref=adevi", 12);
+                "https://www.udemy.com/course/lideranca-gestao-de-pessoas-completo-mba/", 11);
     }
 
     private Usuario usuario(String nome, String email, String habilidades, StatusCarreira status) {

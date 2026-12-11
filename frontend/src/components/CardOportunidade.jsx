@@ -23,7 +23,19 @@ export default function CardOportunidade({ tipo, item, onEditar, onExcluir, pode
     <article className={`card-oportunidade ${!vaga && item.recomendado ? "recomendada" : ""}`}>
       <div className="d-flex justify-content-between gap-2 align-items-start">
         <div>
-          <h3 className="h5 mb-1">{item.titulo}</h3>
+          <h3 className="h5 mb-1">
+            {vaga && item.linkCandidatura ? (
+              <a className="link-curso" href={item.linkCandidatura} target="_blank" rel="noreferrer">
+                {item.titulo}
+              </a>
+            ) : !vaga && item.linkAfiliado ? (
+              <a className="link-curso" href={item.linkAfiliado} target="_blank" rel="noreferrer sponsored">
+                {item.titulo}
+              </a>
+            ) : (
+              item.titulo
+            )}
+          </h3>
           <p className="mb-0 text-secondary">{vaga ? item.empresa : item.instituicao}</p>
         </div>
         {vaga && item.seloEsgVerificado && (
@@ -91,12 +103,12 @@ export default function CardOportunidade({ tipo, item, onEditar, onExcluir, pode
       <div className="d-flex flex-wrap gap-2 pt-1">
         {vaga && item.linkCandidatura && (
           <a className="btn btn-sm btn-gold" href={item.linkCandidatura} target="_blank" rel="noreferrer">
-            Ver candidatura
+            Candidatar-se no site
           </a>
         )}
         {!vaga && item.linkAfiliado && (
           <a className="btn btn-sm btn-gold" href={item.linkAfiliado} target="_blank" rel="noreferrer sponsored">
-            Acessar curso (afiliado)
+            Ir para o curso
           </a>
         )}
         {podeGerir && (

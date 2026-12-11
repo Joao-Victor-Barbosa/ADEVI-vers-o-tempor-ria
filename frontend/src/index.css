@@ -54,7 +54,7 @@ img {
 }
 
 .marca img {
-  height: 58px;
+  height: 92px;
   width: auto;
   display: block;
 }
@@ -321,9 +321,63 @@ img {
   overflow: auto;
 }
 
-.modal-adevi .modal-dialog {
+.modal-adevi .modal-dialog,
+.modal-adevi-dialog {
   width: min(760px, 100%);
   margin: 0;
+}
+
+.app-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero-home {
+  background: transparent;
+}
+
+.grade-oportunidades {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1rem;
+}
+
+.alerta {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  align-items: center;
+  padding: 0.85rem 1rem;
+  border-radius: 12px;
+  margin-bottom: 1rem;
+}
+
+.alerta-erro {
+  background: #fdecee;
+  border: 1px solid #f0b7bf;
+  color: #8a1f2d;
+}
+
+.alerta-ok {
+  background: #e8f6ee;
+  border: 1px solid #b7dfc6;
+  color: #1f7a4d;
+}
+
+.lista-usuarios {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+
+.lista-usuarios li {
+  background: #f3f5f9;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.92rem;
 }
 
 .adevi-footer {
@@ -334,7 +388,7 @@ img {
 }
 
 .adevi-footer img {
-  height: 46px;
+  height: 72px;
 }
 
 .adevi-footer a,
@@ -363,6 +417,17 @@ img {
   border-radius: 999px;
   padding: 0.12rem 0.55rem;
   font-size: 0.8rem;
+}
+
+.link-curso {
+  color: inherit;
+  text-decoration: none;
+}
+
+.link-curso:hover,
+.link-curso:focus {
+  color: var(--gold-deep);
+  text-decoration: underline;
 }
 
 @media (max-width: 991px) {
